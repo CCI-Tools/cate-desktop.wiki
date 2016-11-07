@@ -11,6 +11,11 @@ Files:
 * *asar* is used to [package the electron app](https://github.com/electron/electron/blob/master/docs/tutorial/application-packaging.md) into one single [asar](https://github.com/electron/asar) file. 
 
 
+
+# More Info
+
+Find the list of electron-related community tools [here](http://electron.atom.io/community/).
+
 ## Related Tools and Projects
 
 * [electron-react-boilerplate](https://github.com/chentsulin/electron-react-boilerplate)
@@ -23,7 +28,16 @@ Files:
 
 * [The New Desktop](https://www.youtube.com/watch?v=jRPUB-D1Wx0) (Video): *Electron*, *React*
 
+* [Making Electron Development Simpler, More Pleasant, and More Productive](https://www.youtube.com/watch?v=Eqg_IqVeI5s)
+
+* [electron-compile](https://github.com/electron/electron-compile): Electron supporting package to compile JS and CSS in Electron applications
 
 ## UI Libraries
 
-* [react-desktop](http://reactdesktop.js.org/)
+* [react-desktop](http://reactdesktop.js.org/): Mac OS X and Windows 10
+
+## Examples
+
+* [N1](https://github.com/nylas/N1): Large e-mail client
+
+* [](https://github.com/mnquintana/electron-compile-universe): bare-bones example of an Electron application, using electron-compile.
