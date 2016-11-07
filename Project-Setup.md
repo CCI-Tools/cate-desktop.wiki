@@ -13,4 +13,14 @@ Files:
 
 ## Related Tools and Projects
 
+* [electron-react-boilerplate](https://github.com/chentsulin/electron-react-boilerplate)
+
 * [Create React App](https://www.npmjs.com/package/electron-react-scripts#create-react-app): Create React apps with no build configuration. Uses *webpack*, *Babel*, *Autoprefixer*, *ESLint*.
+
+* [react-desktop](http://reactdesktop.js.org/)
+
+* [Developing desktop applications with Electron and React](https://medium.com/@Agro/developing-desktop-applications-with-electron-and-react-40d117d97564)
+
+* [Building Native Desktop Apps with Web Tech](http://www.juxt.com/pov/thoughts/building-native-desktop-apps-with-web-tech): *Electron*, *React*, *webpack*, *Sass*
+
+* [The New Desktop](https://www.youtube.com/watch?v=jRPUB-D1Wx0) (Video): *Electron*, *React*
