@@ -36,6 +36,8 @@ Find the list of electron-related community tools [here](http://electron.atom.io
 
 * [react-desktop](http://reactdesktop.js.org/): Mac OS X and Windows 10
 
+* [react-photonkit](https://github.com/react-photonkit/react-photonkit): Mac OS X only :(
+
 ## Examples
 
 * [N1](https://github.com/nylas/N1): Large e-mail client
