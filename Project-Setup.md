@@ -42,4 +42,6 @@ Find the list of electron-related community tools [here](http://electron.atom.io
 
 * [N1](https://github.com/nylas/N1): Large e-mail client
 
-* [](https://github.com/mnquintana/electron-compile-universe): bare-bones example of an Electron application, using electron-compile.
+* [electron-compile-universe](https://github.com/mnquintana/electron-compile-universe): bare-bones example of an Electron application, using electron-compile.
+
+* [nteract](https://github.com/nteract/nteract): *Jupyter* notebook with *Electron*!!!
