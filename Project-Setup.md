@@ -38,6 +38,8 @@ Find the list of electron-related community tools [here](http://electron.atom.io
 
 * [react-photonkit](https://github.com/react-photonkit/react-photonkit): Mac OS X only :(
 
+* [react-dock](https://github.com/alexkuz/react-dock)
+
 ## Examples
 
 * [N1](https://github.com/nylas/N1): Large e-mail client
