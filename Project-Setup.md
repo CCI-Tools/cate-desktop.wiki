@@ -40,6 +40,8 @@ Find the list of electron-related community tools [here](http://electron.atom.io
 
 * [react-dock](https://github.com/alexkuz/react-dock): Resizable dockable react component http://alexkuz.github.io/react-dock/demo/
 
+* [react-burger-menu](https://github.com/negomi/react-burger-menu/): Sidebar component with a collection of effects and styles using CSS transitions and SVG path animations. Great, unique animations.
+
 ## Examples
 
 * [N1](https://github.com/nylas/N1): Large e-mail client
