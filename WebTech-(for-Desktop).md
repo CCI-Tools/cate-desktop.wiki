@@ -1,5 +1,3 @@
-Find the list of electron-related community tools at http://electron.atom.io/community/.
-
 ## Great articles on Electron development
 
 * [Making Electron Development Simpler, More Pleasant, and More Productive](https://www.youtube.com/watch?v=Eqg_IqVeI5s): *Electron*, *React*, *ES2016+*, *TypeScript*, *Less*
@@ -27,3 +25,7 @@ Find the list of electron-related community tools at http://electron.atom.io/com
 * [N1](https://github.com/nylas/N1): Large e-mail client
 * [electron-compile-universe](https://github.com/mnquintana/electron-compile-universe): bare-bones example of an Electron application, using electron-compile.
 * [nteract](https://github.com/nteract/nteract): *Jupyter* notebook with *Electron*!!!
+
+
+Find the list of electron-related community tools and examples at http://electron.atom.io/community/.
+
