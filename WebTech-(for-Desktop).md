@@ -1,0 +1,25 @@
+Find the list of electron-related community tools at http://electron.atom.io/community/.
+
+## Articles on Desktop Development
+
+* [Developing desktop applications with Electron and React](https://medium.com/@Agro/developing-desktop-applications-with-electron-and-react-40d117d97564): *Electron*, *React*, *Babel*, *webpack*, *Less*
+* [Building Native Desktop Apps with Web Tech](http://www.juxt.com/pov/thoughts/building-native-desktop-apps-with-web-tech): *Electron*, *React*, *webpack*, *Sass*
+* [The New Desktop](https://www.youtube.com/watch?v=jRPUB-D1Wx0) (Video): *Electron*, *React*
+* [Making Electron Development Simpler, More Pleasant, and More Productive](https://www.youtube.com/watch?v=Eqg_IqVeI5s)
+
+## Articles about Design
+
+* [The 5 Types Of React Application State](http://jamesknelson.com/5-types-react-application-state/) by James K Nelson
+* [Mixins Are Dead. Long Live Composition](Mixins Are Dead. Long Live Composition) by Dan Abramov
+
+## Development Tools
+
+* [electron-react-boilerplate](https://github.com/chentsulin/electron-react-boilerplate)
+* [Create React App](https://www.npmjs.com/package/electron-react-scripts#create-react-app): Create React apps with no build configuration. Uses *webpack*, *Babel*, *Autoprefixer*, *ESLint*.
+* [electron-compile](https://github.com/electron/electron-compile): Electron supporting package to compile JS and CSS in Electron applications
+
+## Electron Examples
+
+* [N1](https://github.com/nylas/N1): Large e-mail client
+* [electron-compile-universe](https://github.com/mnquintana/electron-compile-universe): bare-bones example of an Electron application, using electron-compile.
+* [nteract](https://github.com/nteract/nteract): *Jupyter* notebook with *Electron*!!!
