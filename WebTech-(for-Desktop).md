@@ -1,11 +1,11 @@
 Find the list of electron-related community tools at http://electron.atom.io/community/.
 
-## Articles on Desktop Development
+## Great articles on Electron development
 
+* [Making Electron Development Simpler, More Pleasant, and More Productive](https://www.youtube.com/watch?v=Eqg_IqVeI5s): *Electron*, *React*, *ES2016+*, *TypeScript*, *Less*
+* [The New Desktop](https://www.youtube.com/watch?v=jRPUB-D1Wx0) (Video): *Electron*, *React*
 * [Developing desktop applications with Electron and React](https://medium.com/@Agro/developing-desktop-applications-with-electron-and-react-40d117d97564): *Electron*, *React*, *Babel*, *webpack*, *Less*
 * [Building Native Desktop Apps with Web Tech](http://www.juxt.com/pov/thoughts/building-native-desktop-apps-with-web-tech): *Electron*, *React*, *webpack*, *Sass*
-* [The New Desktop](https://www.youtube.com/watch?v=jRPUB-D1Wx0) (Video): *Electron*, *React*
-* [Making Electron Development Simpler, More Pleasant, and More Productive](https://www.youtube.com/watch?v=Eqg_IqVeI5s)
 
 ## Great articles about design
 
