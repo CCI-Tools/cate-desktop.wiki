@@ -7,10 +7,14 @@ Find the list of electron-related community tools at http://electron.atom.io/com
 * [The New Desktop](https://www.youtube.com/watch?v=jRPUB-D1Wx0) (Video): *Electron*, *React*
 * [Making Electron Development Simpler, More Pleasant, and More Productive](https://www.youtube.com/watch?v=Eqg_IqVeI5s)
 
-## Articles about Design
+## Great articles about design
 
 * [The 5 Types Of React Application State](http://jamesknelson.com/5-types-react-application-state/) by James K Nelson
 * [Mixins Are Dead. Long Live Composition](Mixins Are Dead. Long Live Composition) by Dan Abramov
+
+## Great articles about TypeScript
+
+* [COMPLEX TYPESCRIPT DEFINITIONS MADE EASY](https://www.stevefenton.co.uk/2013/01/complex-typescript-definitions-made-easy/)
 
 ## Development Tools
 
