@@ -9,6 +9,7 @@
 
 * [The 5 Types Of React Application State](http://jamesknelson.com/5-types-react-application-state/) by James K Nelson
 * [Mixins Are Dead. Long Live Composition](Mixins Are Dead. Long Live Composition) by Dan Abramov
+* [props vs state](https://github.com/uberVU/react-guide/blob/master/props-vs-state.md)
 
 ## Great articles about TypeScript
 
