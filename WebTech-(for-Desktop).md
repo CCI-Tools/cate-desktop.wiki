@@ -30,3 +30,6 @@
 
 Find the list of electron-related community tools and examples at http://electron.atom.io/community/.
 
+## HTML/CSS
+
+* [how-to-center-an-element-horizontally-and-vertically](http://stackoverflow.com/questions/19461521/how-to-center-an-element-horizontally-and-vertically)
