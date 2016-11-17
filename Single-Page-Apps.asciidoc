@@ -5,9 +5,9 @@ This page contains some useful tips and tricks for creating single-page applicat
 The browser may decide to show scrollbars for its body (and/or children?) if scrollbars appear in inn er children because they add suddenly add extra width/height to the body. To get rid of any automatic display of any scrollbar do
 
 ```css
-    * {
-        overflow: hidden;
-    }
+      * {
+          overflow: hidden;
+      }
 ```
 
 and enable scrolling explicitly in child elements, e.g. 
@@ -38,6 +38,7 @@ To style your app exactly the way you want it is advisable to get rid of all mar
         border: 0;
       }
 ```
+
 ## Allow for overlays
         
 For a single-page app, if the <body> is styled with width: 100% and height: 100%, a blueprint's Portal (or Overlay) may take up extra whitespace and cause the window to undesirably scroll. To fix this, instead apply position: absolute to the <body> tag.
