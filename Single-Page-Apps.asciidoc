@@ -51,6 +51,22 @@ For a single-page app, if the <body> is styled with width: 100% and height: 100%
 
 See also http://blueprintjs.com/docs/#components.portal.
 
+## Disable highlighting/selecting across the application
+
+By default, browsers allow highlighting/selecting across the page. This doesn't feel native for desktop applications. To disable this behavior do:
+
+```css
+    :not(input):not(textarea),
+    :not(input):not(textarea)::after,
+    :not(input):not(textarea)::before {
+        -webkit-user-select: none;
+        user-select: none;
+        cursor: default;
+    }
+```
+
+Solution suggested in https://github.com/electron/electron/issues/2538.
+
 ## Use alternative scrollbar styles
 
 Example taken from https://css-tricks.com/examples/WebKitScrollbars/:
