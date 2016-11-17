@@ -99,5 +99,5 @@ Example taken from https://css-tricks.com/examples/WebKitScrollbars/:
 
 ## Best practices
 
-* http://stackoverflow.com/questions/26882177/react-js-inline-style-best-practices
+* [react-js-inline-style-best-practices](http://stackoverflow.com/questions/26882177/react-js-inline-style-best-practices)
 * [reactCSS](https://github.com/casesandberg/reactcss): Inline Styles in JS http://reactcss.com/
