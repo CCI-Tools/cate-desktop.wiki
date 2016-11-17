@@ -1,0 +1,79 @@
+This page contains some useful tips and tricks for creating single-page applications using web technology.
+
+## Get rid of all scroll-bars
+
+The browser may decide to show scrollbars for its body (and/or children?) if scrollbars appear in inn er children because they add suddenly add extra width/height to the body. To get rid of any automatic display of any scrollbar do
+
+```css
+    * {
+        overflow: hidden;
+    }
+```
+
+and enable scrolling explicitly in child elements, e.g. 
+
+```css
+      .my-panel {
+        overflow-y: auto;
+      }
+```
+
+## Make body take all available viewport space
+
+```css
+      html, body {
+        width: 100vw;
+        height: 100vh;
+      }
+```
+
+## Get rid of all margins, paddings, borders
+
+To style your app exactly the way you want it is advisable to get rid of all margin, padding, and borders default settings.
+
+```css
+      html, body {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+```
+## Allow for overlays
+        
+For a single-page app, if the <body> is styled with width: 100% and height: 100%, a blueprint's Portal (or Overlay) may take up extra whitespace and cause the window to undesirably scroll. To fix this, instead apply position: absolute to the <body> tag.
+
+```css
+      html, body {
+        position: absolute;
+      }
+```
+
+See also http://blueprintjs.com/docs/#components.portal.
+
+## Use alternative scrollbar styles
+
+Example taken from https://css-tricks.com/examples/WebKitScrollbars/:
+
+```css
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+        -webkit-border-radius: 10px;
+        border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        -webkit-border-radius: 10px;
+        border-radius: 10px;
+        background: rgba(191, 204, 214, 0.8);
+        -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+    }
+    
+    ::-webkit-scrollbar-thumb:window-inactive {
+        background: rgba(191, 204, 214, 0.4);
+    }
+```
