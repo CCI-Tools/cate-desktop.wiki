@@ -1,4 +1,4 @@
-* Toolkits
+## Toolkits
 
 * [blueprintjs](http://blueprintjs.com/): Blueprint is a collection of React UI components, covering the majority of the common interface elements, patterns and interactions on the Web.
 * [material-ui](http://www.material-ui.com/): A Set of React Components that Implement Google's Material Design
@@ -6,7 +6,7 @@
 styles using CSS transitions and SVG path animations. Great, unique animations.
 * [react-desktop](http://reactdesktop.js.org/): Mac OS X and Windows 10
 
-## Components
+## Individual Components
 
 * [react-dock](https://github.com/alexkuz/react-dock): Resizable dockable react component http://alexkuz.github.io/react-dock/demo/
 * [react-split-pane](https://github.com/tomkp/react-split-pane): React split-pane component http://react-split-pane.surge.sh/
