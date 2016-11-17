@@ -1,4 +1,6 @@
-This page contains some useful tips and tricks for creating single-page applications using web technology.
+# CSS Styling
+
+This section contains some useful tips and tricks for creating single-page applications using web technology.
 
 ## Get rid of all scroll-bars
 
@@ -94,3 +96,7 @@ Example taken from https://css-tricks.com/examples/WebKitScrollbars/:
         background: rgba(191, 204, 214, 0.4);
     }
 ```
+
+## Best practices
+
+* http://stackoverflow.com/questions/26882177/react-js-inline-style-best-practices
