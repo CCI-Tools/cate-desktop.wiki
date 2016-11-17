@@ -2,7 +2,7 @@ This page contains some useful tips and tricks for creating single-page applicat
 
 ## Get rid of all scroll-bars
 
-The browser may decide to show scrollbars for its body (and/or children?) if scrollbars appear in inn er children because they add suddenly add extra width/height to the body. To get rid of any automatic display of any scrollbar do
+The browser may decide to show scrollbars for its body if scrollbars appear in inner children, because they suddenly add extra width/height to the body element. To get rid of any automatic display of body scrollbars do
 
 ```css
       * {
