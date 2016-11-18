@@ -61,7 +61,11 @@ Comprises a
 
 ### Analysis
 
-Display the possible *plots* or *analyses* for a selected workspace resource.
+Display the possible analysis actions for for a selected workspace resource.
+
+Views:
+* Add *vector/raster data layer* to new/existing *Globe/Map view window* (resource types: dataset, image)
+* Add *plot* to new/existing *Plot Grid* view window (resource types: dataset, image)
 
 ### Layers
 
