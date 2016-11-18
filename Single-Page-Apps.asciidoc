@@ -101,3 +101,4 @@ Example taken from https://css-tricks.com/examples/WebKitScrollbars/:
 
 * [react-js-inline-style-best-practices](http://stackoverflow.com/questions/26882177/react-js-inline-style-best-practices)
 * [reactCSS](https://github.com/casesandberg/reactcss): Inline Styles in JS http://reactcss.com/
+* [flexbox in 5 minutes](http://flexboxin5.com/) is an interactive tour of all the major features of the CSS flexbox
