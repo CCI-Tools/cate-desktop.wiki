@@ -13,4 +13,5 @@ Maybe this is a common problem in React, however I (Norman) have not yet found a
 
 * *not tested* Exploit React's [Reconciliation](https://facebook.github.io/react/docs/reconciliation.html) algorithm to somehow let the Cesium widget/viewer instance survive DOM updates.
 * *not tested* Cache Cesium widget/viewer instances and the related React container element (the JSX). Let  `CesiumComponent.render()` return cached instances. This may completely violate the React way of implementing components. 
-* *not tested* Use React's Cache Cesium widget/viewer instances and the related React container element (the JSX). Let  `CesiumComponent.render()` return cached instances. This may completely violate the React way of implementing components. 
+* *not tested* Use React's [dangerouslySetInnerHTML](https://facebook.github.io/react/docs/dom-elements.html#dangerouslysetinnerhtml) attribute to inject a real Cesium viewer/widget canvas into a React virtual DOM element. 
+
