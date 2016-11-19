@@ -11,9 +11,9 @@ Cesium.CesiumWidget holds a lot of state (layers, placemarks, perspective, terra
 
 Maybe this is a common problem in React, however I (Norman) have not yet found any valuable information of how to achieve the requirement. Here are some possible strategies to be investigated further: 
 
-* *not tested yet* Exploit React's [Reconciliation](https://facebook.github.io/react/docs/reconciliation.html) algorithm to somehow let the Cesium widget/viewer instance survive DOM updates.
-* *not tested yet* Use a global cache to retrieve an "alive" Cesium.Viewer (or Cesium.CesiumWidget) instance and its associated virtual DOM parent. Remove from cache only if no longer in use (e.g. user closes the window containing the Cesium globe), then explicitly destroy instances. Let `CesiumComponent.render()` return virtual DOM parents from global cache. This seems to be a bad solution w.r.t. design and the [React way of doing things](https://facebook.github.io/react/docs/thinking-in-react.html).
-* *tested: doesn't work because dangerouslySetInnerHTML must be a string(?)* Use React's [dangerouslySetInnerHTML](https://facebook.github.io/react/docs/dom-elements.html#dangerouslysetinnerhtml) attribute to inject a real Cesium viewer/widget canvas into a React virtual DOM element.
+* **not tested yet** Exploit React's [Reconciliation](https://facebook.github.io/react/docs/reconciliation.html) algorithm to somehow let the Cesium widget/viewer instance survive DOM updates.
+* **not tested yet** Use a global cache to retrieve an "alive" Cesium.Viewer (or Cesium.CesiumWidget) instance and its associated virtual DOM parent. Remove from cache only if no longer in use (e.g. user closes the window containing the Cesium globe), then explicitly destroy instances. Let `CesiumComponent.render()` return virtual DOM parents from global cache. This seems to be a bad solution w.r.t. design and the [React way of doing things](https://facebook.github.io/react/docs/thinking-in-react.html).
+* **tested: doesn't work because `dangerouslySetInnerHTML` must be a string(?)** Use React's [dangerouslySetInnerHTML](https://facebook.github.io/react/docs/dom-elements.html#dangerouslysetinnerhtml) attribute to inject a real Cesium viewer/widget canvas into a React virtual DOM element.
  
 ### Google Results
 
