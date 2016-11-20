@@ -14,6 +14,7 @@ Maybe this is a common problem in React, however I (Norman) have not yet found a
 * Exploit React's [Reconciliation](https://facebook.github.io/react/docs/reconciliation.html) algorithm to somehow let the Cesium widget/viewer instance survive DOM updates. **not tested yet** 
 * Use a global cache to retrieve an "alive" Cesium.Viewer (or Cesium.CesiumWidget) instance and its associated virtual DOM parent. Remove from cache only if no longer in use (e.g. user closes the window containing the Cesium globe), then explicitly destroy instances. Let `CesiumComponent.render()` return virtual DOM parents from global cache. This seems to be a bad solution w.r.t. design and the [React way of doing things](https://facebook.github.io/react/docs/thinking-in-react.html). **not tested yet** 
 *  Use React's [dangerouslySetInnerHTML](https://facebook.github.io/react/docs/dom-elements.html#dangerouslysetinnerhtml) attribute to inject a real Cesium viewer/widget canvas into a React virtual DOM element taken from a cache. **tested: doesn't work because `dangerouslySetInnerHTML` must be a string**
+* When the `CesiumComponent` gets unmounted by `Tab` change, we could move its real DOM element into the body element and hide it. When the `Tab` is selected again, we move it out of the body and show it back in its `TabPanel` Panel component. Technical solution is provide [here](http://jamesknelson.com/rendering-react-components-to-the-document-body/).  **testing**  
  
 ### Google Results
 
@@ -21,4 +22,9 @@ Maybe this is a common problem in React, however I (Norman) have not yet found a
   "Our approach is to keep Cesium "outside" the React DOM so we don't have to fight it.  If React were to repeatedly create/destroy the Cesium window according to its component life cycle, that would be bad, but of course there are other ways to avoid that if you don't like our approach."
 * [Aviture/react-cesium](https://github.com/Aviture/react-cesium): A short example on how to keep the Cesium map in sync "the React way".
 * [markerikson/react-redux-cesium-testing-demo](https://github.com/markerikson/react-redux-cesium-testing-demo): A sample project demonstrating configuration of React, Redux, Webpack, Cesium, and Mocha
+
+
+### Related Issues
+
+* https://github.com/angular/angular/issues/5275 describes a similar problem in Angular JS
 
