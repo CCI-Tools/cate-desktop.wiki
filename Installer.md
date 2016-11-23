@@ -1,4 +1,4 @@
-**Basic Idea:** Bundle our own, platform-specific [cate-conda](https://github.com/CCI-Tools/cate-conda) installer with electron. Execute cate-conda installer in [slient mode](http://conda.pydata.org/docs/help/silent.html) when cate-desktop app is started for the very first time.
+**Basic Idea:** Bundle our own, platform-specific [cate-conda](https://github.com/CCI-Tools/cate-conda) (= Python 3.5 + cate package + cate dependencies) installer with Electron. Then execute cate-conda installer in [slient mode](http://conda.pydata.org/docs/help/silent.html) when cate-desktop app is started for the very first time.
 
 Note, we have to *install* Python + cate-core into our electron application directory, because currently [Anaconda/MiniConda environments are not relocatable](https://docs.continuum.io/anaconda/faq#how-do-i-move-anaconda-from-one-directory-to-another). See also Anaconda [issue #270](https://github.com/ContinuumIO/anaconda-issues/issues/270).
 
@@ -12,7 +12,7 @@ We should [configure electron-builder](https://github.com/electron-userland/elec
 
 ### Windows
 
-If cate-desktop is installed into `%CATE_HOME%`, then the following command must be executed in order to install a MiniConda Python environment plus cate-core and its dependencies:
+Assuming cate-desktop's installation directory is `%CATE_HOME%`, then the following command must be executed in order to run the cate-conda installer in silent mode:
 
     start /wait "" %CATE_HOME%\cate-core-0.6.0-Windows-x86_64.exe /AddToPath=0 /RegisterPython=0 /S /D=%CATE_HOME%\python
 
