@@ -8,32 +8,58 @@
 [Blueprint API]: http://blueprintjs.com/docs/#components
 
 
-This page describes how the source tree of cate-desktop is organised.
+This page describes how the source tree of `cate-desktop` is organised.
+
+## High-Level Source Tree Structure
 
     cate-desktop/
     ├─ src/                   
-    |   ├─ common/                 # Code shared by desktop and web
-    .   ├─ desktop/                # Code that runs in Electron's main process. Allowed APIs: Electron, NodeJS
-    .   └─ web/                    # Code that runs Chromium (or any Web-Browser): Allowed
-    .       ├─ common/        
-            ├─ feature-1/     
-            ├─ feature-2/      
-            ├─ .../           
-            └─ feature-3/      
-               ├─ components/  
-               ├─ reducers/     
-               ├─ actions/      
-               ├─ stores/       
-               └─ index.ts      
+    |   ├─ common/                 
+    .   ├─ desktop/                
+    .   ├─ web-desktop/            
+    .   └─ web/                    
+
+## The `common` Module
+
+Code in `src/common` can be used in all other modules. No API is allowed besides plain [JavaScript API][].
+
+## The `desktop` Module
+
+Code in `src/desktop` runs in Electron's main process. The allowed APIs are the [Electron API] and [Node API][].
+
+## The `web-desktop` Module
+
+Code in `src/web-desktop` runs in Electron's renderer process, but must communicate with Electron's main process. It is used to delegate events coming from Electron's main process to code in `web`. The allowed APIs are the allowed APIs for the `web` module plus the [Electron Remote API][].
+
+## The `web` Module
+
+`src/web` contains code that runs in Electron's renderer process (Chromium) and later on in any other browser (Firefox, Safari, Edge). The allowed APIs are [Web API][], [React API][], and [Redux API][]. The structure is as follows:
+
+    src/web/
+     ├─ common/        
+     ├─ feature-1/     
+     ├─ feature-2/      
+     ├─ .../           
+     └─ feature-N/      
+        ├─ index.ts
+        ├─ reducers/     
+        ├─ actions/      
+        ├─ stores/       
+        └─ components/ 
+           ├─ comp-1/
+           ├─ comp-2/
+           ├─ .../
+           └─ comp-M/      
+              ├─ index.ts
+              ├─ icon.png     
+              ├─ style.css     
+              ├─ FeatureNCompM.tsx     
+              └─ .../
+            
 
 
 
-Notes:
 
-* `src/common`: Code that can be used in both `desktop` and `web`. No API allowed besides [JavaScript API][].
-* `src/desktop`: Code that runs in Electron's main process. Allowed: [Electron API], [Node API][]
-* `src/web`: Code that runs in Electron's renderer process (Chromium) and later on in any other browser (Firefox, Safari, Edge). The allowed APIs are [Web API][], [React API][], [Redux API][].
-* `src/web-desktop`: Code that runs in Electron's renderer process, but must communicate with Electron's main process. It is used to delegate events coming from Electron's main process to code in `web`. The allowed APIs are all `src/web` APIs plus [Electron Remote API][].
 
 ## Justification
 
