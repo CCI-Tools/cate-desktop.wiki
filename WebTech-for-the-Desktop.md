@@ -44,3 +44,4 @@ Find the list of electron-related community tools and examples at http://electro
 * [React+Redux Tutorial #5 - Redux Middleware](https://www.youtube.com/watch?v=DJ8fR0mZM44)
 * [React+Redux Tutorial #6 - Redux Async Actions](https://www.youtube.com/watch?v=Td-2D-_7Y2E)
 * [React+Redux Tutorial #7 - Connecting React & Redux](https://www.youtube.com/watch?v=nrg7zhgJd4w)
+* [React Redux with Dan Abramov](https://www.youtube.com/watch?v=VJ38wSFbM3A)
