@@ -33,3 +33,10 @@ Find the list of electron-related community tools and examples at http://electro
 ## HTML/CSS
 
 * [how-to-center-an-element-horizontally-and-vertically](http://stackoverflow.com/questions/19461521/how-to-center-an-element-horizontally-and-vertically)
+
+
+## React / Redux
+
+* [React+Redux Tutorial #1 - How React Works](https://www.youtube.com/watch?v=1w-oQ-i1XB8)
+* [React+Redux Tutorial #2 - Immutable JS](https://www.youtube.com/watch?v=9M-r8p9ey8U)
+* [React+Redux Tutorial #3 - Redux Introduction](https://www.youtube.com/watch?v=ucd5x3Ka3gw)
