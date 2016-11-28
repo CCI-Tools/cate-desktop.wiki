@@ -41,3 +41,4 @@ Find the list of electron-related community tools and examples at http://electro
 * [React+Redux Tutorial #2 - Immutable JS](https://www.youtube.com/watch?v=9M-r8p9ey8U)
 * [React+Redux Tutorial #3 - Redux Introduction](https://www.youtube.com/watch?v=ucd5x3Ka3gw)
 * [React+Redux Tutorial #4 - Multiple Redux Reducers](https://www.youtube.com/watch?v=gBER4Or86hE)
+* [React+Redux Tutorial #5 - Redux Middleware](https://www.youtube.com/watch?v=DJ8fR0mZM44)
