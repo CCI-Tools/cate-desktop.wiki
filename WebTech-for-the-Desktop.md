@@ -45,3 +45,15 @@ Find the list of electron-related community tools and examples at http://electro
 * [React+Redux Tutorial #6 - Redux Async Actions](https://www.youtube.com/watch?v=Td-2D-_7Y2E)
 * [React+Redux Tutorial #7 - Connecting React & Redux](https://www.youtube.com/watch?v=nrg7zhgJd4w)
 * [React Redux with Dan Abramov](https://www.youtube.com/watch?v=VJ38wSFbM3A)
+
+
+## General JavaScript/TypeScript
+
+### Promises
+
+* [Promise API](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Promise)
+* [JavaScript Promises: an Introduction](https://developers.google.com/web/fundamentals/getting-started/primers/promises)
+
+### WebSockets
+
+* [WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
