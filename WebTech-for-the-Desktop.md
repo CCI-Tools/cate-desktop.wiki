@@ -53,6 +53,7 @@ Find the list of electron-related community tools and examples at http://electro
 
 * [Promise API](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 * [JavaScript Promises: an Introduction](https://developers.google.com/web/fundamentals/getting-started/primers/promises)
+* [Promises in JavaScript Unit Tests: the Definitive Guide](https://www.sitepoint.com/promises-in-javascript-unit-tests-the-definitive-guide/)
 
 ### WebSockets
 
