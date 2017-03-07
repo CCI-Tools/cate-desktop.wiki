@@ -26,3 +26,8 @@
 ### Algorithms
 
 * [Ramer–Douglas–Peucker](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm)
+
+## GeoJSON
+
+* [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON)
+* [Specification](http://geojson.org/)
