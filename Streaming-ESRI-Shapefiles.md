@@ -17,3 +17,12 @@
 
 * Fiona: http://toblerity.org/fiona/manual.html
 * http://stackoverflow.com/questions/20018684/tornado-streaming-http-response-as-asynchttpclient-receives-chunks
+
+## Vector Tiles
+
+* [Specification](https://www.mapbox.com/vector-tiles/specification/)
+* [Implementations](https://github.com/mapbox/awesome-vector-tiles)
+
+### Algorithms
+
+* [Ramer–Douglas–Peucker](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm)
