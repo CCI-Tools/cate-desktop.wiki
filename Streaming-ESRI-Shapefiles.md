@@ -8,8 +8,10 @@
 * https://github.com/AnalyticalGraphicsInc/czml-writer/issues/3
 
 ## Related JS Technology
-* Oboe.js + D3.js: http://bl.ocks.org/lightviz/8938240
-* https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events
+* [Oboe.js](http://oboejs.com/) + D3.js: http://bl.ocks.org/lightviz/8938240
+* [Using server-sent events] (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
+* [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and [WorkerGlobalScope](https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope)
+* Web Workers from Code URLs: https://gist.github.com/SunboX/5849664
 
 ## Related Python Technology
 
