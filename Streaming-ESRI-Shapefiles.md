@@ -25,6 +25,9 @@
 
 ### Algorithms
 
+* [Line Simplification #1](https://bost.ocks.org/mike/simplify/)
+* [Line Simplification #2](https://www.jasondavies.com/simplify/)
+* [Visvalingam-Whyatt](https://hydra.hull.ac.uk/resources/hull:8338)
 * [Ramer–Douglas–Peucker](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm)
 
 ## GeoJSON
