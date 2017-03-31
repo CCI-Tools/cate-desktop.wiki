@@ -4,7 +4,7 @@ Here are some thoughts on how to integrate 2D/3D charts (time-series, scatter, d
 
 ### Option A: Invoking plotting operations in interactive mode 
 
-Users invoke plotting operations offered by the Cate Python API (available in the OPERATIONS panel). The charts are generated in interactive mode, i.e. a Python `matplotlib` call will open an independent window (which scientists using Python know very well). In addition, all Cate plotting operations have a `file` argument so that the produced figure can be saved in an image file. Plot modifications have to be done by modifying the operation step's parameters and re-executing the workflow step. 
+Users invoke plotting operations offered by the Cate Python API from the fron-end's OPERATIONS panel. The charts are generated in interactive mode, i.e. a Python `matplotlib` call will open an independent window (which scientists using Python know very well). In addition, all Cate plotting operations have a `file` argument so that the produced figure can be saved in an image file. Plot modifications have to be done by modifying the operation step's parameters and re-executing the workflow step. 
 
 Advantages:
 
