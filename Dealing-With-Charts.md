@@ -68,8 +68,14 @@ Options:
 
 ## Python Charting Libraries
 
-* [matplotlib](http://bokeh.pydata.org/en/latest/docs/user_guide/charts.html)
+* [matplotlib](http://matplotlib.org/)
 * [Bokeh](http://bokeh.pydata.org/en/latest/docs/user_guide/charts.html)
+* [Plotly](https://plot.ly/python/)
+
+## JS Charting Libraries
+
+* [D3](https://d3js.org/)
+* [Plotly](https://plot.ly/javascript/)
 
 ## Other links
 
