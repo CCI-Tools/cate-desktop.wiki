@@ -37,7 +37,7 @@ Disadvantage:
 
 The front-end provides integrated, highly interactive charts (enabled by JavaScript packages such as [D3.js](https://d3js.org/) and [plotly.js](https://plot.ly/javascript/)). Data sources for the plots are selected variables (`xr.DataArray`, `gpd.GeoSeries`, or `pd.Series` CDM objects). A cate-webapi REST call allows Cate Desktop getting data subsets of the variables to be plotted in the front-end. This is similar to the concept we use for generating image layers displayed on the 2D map / 3D globe for selected variables (`xr.DataArray` CDM objects).
 
-In addition, Cate's Python API provides equivalent plotting operations so that a plot generation can be part of any workflow and can be invoked from the CLI. For example, when we decide to use [plotly.js](https://plot.ly/javascript/) for the front-end, there is the [Plotly Python Library](https://plot.ly/python/), which we can use in our Cate Python API so that the interactive charts used in the front-end will look similar to the static plots produced by the Cate Python API and CLI.
+In addition, Cate's Python API provides equivalent plotting operations so that a plot generation can be part of any workflow and can be invoked from the CLI. For example, when we decide to use [plotly.js](https://plot.ly/javascript/) for the front-end, there is the [Plotly Python Library](https://plot.ly/python/), which we can use in our Cate Python API so that the interactive charts used in the front-end will look similar to the static plots produced by the Cate Python API and CLI. Another example is [Bokeh](http://bokeh.pydata.org/en/latest/index.html), a Python library which generates interactive plots using HTML/JavaScript. 
 
 Advantages:
 
@@ -64,3 +64,13 @@ Options:
 
 * It should be possible to open a time-series plot from a context menu that opens by right-clicking a point on the 2D map / 3D globe. (from Kevin)
 * It should be possible to add/remove variables to/from existing charts if the chart type allows for it (e.g. multi-variate time series). It  may then also be good if users can create empty plot windows to which they can add data sources.  Is this for **option C** only?
+
+
+## Python Charting Libraries
+
+* [matplotlib](http://bokeh.pydata.org/en/latest/docs/user_guide/charts.html)
+* [Bokeh](http://bokeh.pydata.org/en/latest/docs/user_guide/charts.html)
+
+## Other links
+
+* [With Bokeh, how to save to a png or jpg instead of a html file?](http://stackoverflow.com/questions/24060173/with-bokeh-how-to-save-to-a-png-or-jpg-instead-of-a-html-file)
