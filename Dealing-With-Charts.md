@@ -1,10 +1,10 @@
-Here are some thoughts on how to integrate 2D/3D charts (time-series, scatter, density, correlation)  in the Cate Desktop front-end.
+Here are some thoughts on how to integrate 2D/3D charts (time-series, scatter, density, correlation) in the Cate Desktop front-end.
 
 ## General Implementation Concepts
 
 ### Option A: Invoking plotting operations in interactive mode 
 
-Users invoke plotting operations offered by the Cate Python API from the fron-end's OPERATIONS panel. The charts are generated in interactive mode, i.e. a Python `matplotlib` call will open an independent window (which scientists using Python know very well). In addition, all Cate plotting operations have a `file` argument so that the produced figure can be saved in an image file. Plot modifications have to be done by modifying the operation step's parameters and re-executing the workflow step. 
+Users invoke plotting operations offered by the Cate Python API from the front-end's OPERATIONS panel. The charts are generated in interactive mode, i.e. a Python `matplotlib` call will open an independent window (which scientists using Python know very well). In addition, all Cate plotting operations have a `file` argument so that the produced figure can be saved in an image file. Plot modifications have to be done by modifying the operation step's parameters and re-executing the workflow step. 
 
 Advantages:
 
@@ -30,8 +30,8 @@ Advantages:
 
 Disadvantage: 
 
-1. Static image output, no user interaction with the figure. This might be not what users expect from a modern scientific GUI. Especially when taking into account what users *can* expect today from today's web interfaces.
-2. To change plot, users must invoke operation once more.
+1. Static image output, no user interaction with the figure. This might be not what users expect from a modern scientific GUI. Especially when taking into account what users *can* expect from today's web interfaces.
+2. To change plot, users must invoke operation once more, which might not be very obvious and user-friendly.
 
 ### Option C: Interactive plotting in the front-end, equivalent plotting operations in the API
 
