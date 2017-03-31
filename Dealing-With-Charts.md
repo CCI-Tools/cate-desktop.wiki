@@ -40,27 +40,26 @@ In addition, Cate's Python API provides equivalent plotting operations so that a
 
 Advantages:
 
-* Users get integrated, interactive, high-quality graphics (which they may and can expect)
-* Chart rendering is done by web-technology and available JavaScript packages allow for high quality graphics through exploiting the power of [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics), [WebGL](https://en.wikipedia.org/wiki/WebGL) capabilities, and GPU processing ([3D plots!](http://stack.gl/)) 
-* Chart data is also available in the front-end which allows for high performance allowing for additional operations (interactive display of values, copy to clipboard)
+1. Users get integrated, interactive, high-quality graphics (which they may and can expect)
+2. Chart rendering is done by web-technology and available JavaScript packages allow for high quality graphics through exploiting the power of [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics), [WebGL](https://en.wikipedia.org/wiki/WebGL) capabilities, and GPU processing ([3D plots!](http://stack.gl/)) 
+3. Chart data is also available in the front-end which allows for high performance allowing for additional operations (interactive display of values, copy to clipboard)
 
 Disadvantages:
 
-* Chart generation is mainly the result of invoking some front-end action rather then being the result of executing a workflow step (which must be an invocation of a Cate back-end operation). The advantages of having the charts in the workflow are described above.
-* If we want to offer chart persistence to users, an additional mechanism would have to be developed for store such front-end generated charts in the workspace. This is similar to what we (will) do with the image layers generated from displayed on the 2D map and 3D globe views.
+1. Chart generation is mainly the result of invoking some front-end action rather then being the result of executing a workflow step (which must be an invocation of a Cate back-end operation). The advantages of having the charts in the workflow are described above.
+2. If we want to offer chart persistence to users, an additional mechanism would have to be developed for store such front-end generated charts in the workspace. This is similar to what we (will) do with the image layers generated from displayed on the 2D map and 3D globe views.
 
 
 ## Display of Charts
 
-How and where do we display the images of option B and the charts of option C in the front-end?
+How and where do we display the images of **option B** and the charts of **option C** in the front-end?
 
 Options:
 
-* Open new, independent windows
-* Views docked into the main frame window, next to the 2D map/3D globe view
+* Open new plot windows independent of the front-end's main frame window
+* Views docked into the front-end's main frame window, next to the 2D map/3D globe views. This options allows also for layouting multiple windows, e.g. 1x1, 2x1, 1x2, 2x2, 2x3, 3x2.
 
-Remarks
+## Other Remarks
 
-* It should be possible to add/remove variables to/from existing charts if the chart type allows for it (e.g. multi-variate time series)
-* Taking this into account, it may be good if users can create empty plot windows to which they can add data sources.But this seems to be possible only for **option C**.
-
+* It should be possible to open a time-series plot from a context menu that opens by right-clicking a point on the 2D map / 3D globe. (from Kevin)
+* It should be possible to add/remove variables to/from existing charts if the chart type allows for it (e.g. multi-variate time series). It  may then also be good if users can create empty plot windows to which they can add data sources.  Is this for **option C** only?
