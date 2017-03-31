@@ -8,10 +8,11 @@ Users invoke plotting operations offered by the Cate Python API from the fron-en
 
 Advantages:
 
-1. It is very easy to implement new plots, just add a new Python operation. No special front-end coding required. So this is the cheapest option possible.
-2. Charting is done through the Python API. GUI, CLI and API will therefore work in exactly the same way.
-3. Chart generation is part of the workflow and therefore of the workspace. As such, the output is reproducible by just opening the workspace and executing its workflow.
-4. We may later add functionality to export the workflow to a Python script. Chart generation scripts could be produced that way.
+1. No special front-end coding required. So this is the cheapest option possible.
+2. It is very easy to implement new plots, just add a new Python operation. 
+3. Charting is done through the Python API. GUI, CLI and API will therefore work in exactly the same way.
+4. Chart generation is part of the workflow and therefore of the workspace. As such, the output is reproducible by just opening the workspace and executing its workflow.
+5. We may later add functionality to export the workflow to a Python script. Chart generation scripts could be produced that way.
 
 Disadvantages:
 
@@ -25,7 +26,7 @@ Same as **option A**, but the plots are generated in non-interactive mode. In ad
 
 Advantages: 
 
-* All of **option A**, without 1.
+* All of **option A**, but without 1., because we need to implement the static image views.
 
 Disadvantage: 
 
