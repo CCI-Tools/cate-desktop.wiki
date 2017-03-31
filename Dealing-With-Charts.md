@@ -1,8 +1,66 @@
-Here are some thoughts on how to integrate charts in the Cate Desktop front-end.
+Here are some thoughts on how to integrate 2D/3D charts (time-series, scatter, density, correlation)  in the Cate Desktop front-end.
 
-## Plotting Mechanisms
+## General Implementation Concepts
 
-1. Users invoke plotting operations offered by the Cate Python API. The outputs of plotting operations could be special resources (image files / image streams) created from `matplotlib` figures. Cate Desktop displays them as non-functional image views. Plot modifications have to be done by modifying the operation step's parameters.
-2. Plotting is done in the front-end (JavaScript, e.g. [plotly.js](https://plot.ly/javascript/) and/or [stack.gl](http://stack.gl/)). Data sources for the plots are `DataArray` or `Series` variables. A cate-webapi REST call (similar to OPeNDAP) allows getting data subsets of the variables to be plotted.
+### Option A: Invoking plotting operations in interactive mode 
 
-## Display of Plots
+Users invoke plotting operations offered by the Cate Python API (available in the OPERATIONS panel). The charts are generated in interactive mode, i.e. a Python `matplotlib` call will open an independent window (which scientists using Python know very well). In addition, all Cate plotting operations have a `file` argument so that the produced figure can be saved in an image file. Plot modifications have to be done by modifying the operation step's parameters and re-executing the workflow step. 
+
+Advantages:
+
+1. It is very easy to implement new plots, just add a new Python operation. No special front-end coding required. So this is the cheapest option possible.
+2. Charting is done through the Python API. GUI, CLI and API will therefore work in exactly the same way.
+3. Chart generation is part of the workflow and therefore of the workspace. As such, the output is reproducible by just opening the workspace and executing its workflow.
+4. We may later add functionality to export the workflow to a Python script. Chart generation scripts could be produced that way.
+
+Disadvantages:
+
+1. While an interactive plot window is active, the back-end call is blocked and cannot return. Users have to explicitly close the plot window.
+2. Such open plot windows cannot be controlled by the front-end because they are started from Python back-end process and there seems to be no API for managing such external plot windows.
+3. The interactive plot windows UIs opened by Python charting libraries such as `matplotlib` look usually very old-fashioned and to not harmonize well with the fresh look and feel of the Cate Desktop. 
+
+### Option B: Invoking plotting operations in non-interactive mode 
+
+Same as **option A**, but the plots are generated in non-interactive mode. In addition, outputs of plotting operations could be special resources (image files / image streams) created from the, e.g. `matplotlib`, figures. Cate Desktop front-end  displays them as non-functional, static image views. *Any* plot modifications have to be done by modifying the operation step's parameters and re-executing the workflow step.
+
+Advantages: 
+
+* All of **option A**, without 1.
+
+Disadvantage: 
+
+1. Static image output, no user interaction with the figure. This might be not what users expect from a modern scientific GUI. Especially when taking into account what users *can* expect today from today's web interfaces.
+2. To change plot, users must invoke operation once more.
+
+### Option C: Interactive plotting in the front-end, equivalent plotting operations in the API
+
+The front-end provides integrated, highly interactive charts (enabled by JavaScript packages such as [D3.js](https://d3js.org/) and [plotly.js](https://plot.ly/javascript/)). Data sources for the plots are selected variables (`xr.DataArray`, `gpd.GeoSeries`, or `pd.Series` CDM objects). A cate-webapi REST call allows Cate Desktop getting data subsets of the variables to be plotted in the front-end. This is similar to the concept we use for generating image layers displayed on the 2D map / 3D globe for selected variables (`xr.DataArray` CDM objects).
+
+In addition, Cate's Python API provides equivalent plotting operations so that a plot generation can be part of any workflow and can be invoked from the CLI. For example, when we decide to use [plotly.js](https://plot.ly/javascript/) for the front-end, there is the [Plotly Python Library](https://plot.ly/python/), which we can use in our Cate Python API so that the interactive charts used in the front-end will look similar to the static plots produced by the Cate Python API and CLI.
+
+Advantages:
+
+* Users get integrated, interactive, high-quality graphics (which they may and can expect)
+* Chart rendering is done by web-technology and available JavaScript packages allow for high quality graphics through exploiting the power of [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics), [WebGL](https://en.wikipedia.org/wiki/WebGL) capabilities, and GPU processing ([3D plots!](http://stack.gl/)) 
+* Chart data is also available in the front-end which allows for high performance allowing for additional operations (interactive display of values, copy to clipboard)
+
+Disadvantages:
+
+* Chart generation is mainly the result of invoking some front-end action rather then being the result of executing a workflow step (which must be an invocation of a Cate back-end operation). The advantages of having the charts in the workflow are described above.
+* If we want to offer chart persistence to users, an additional mechanism would have to be developed for store such front-end generated charts in the workspace. This is similar to what we (will) do with the image layers generated from displayed on the 2D map and 3D globe views.
+
+
+## Display of Charts
+
+How and where do we display the images of option B and the charts of option C in the front-end?
+
+Options:
+
+* Open new, independent windows
+* Views docked into the main frame window, next to the 2D map/3D globe view
+
+Remarks
+
+* It should be possible to add/remove variables to/from existing charts if the chart type allows for it (e.g. multi-variate time series)
+* Taking this into account, it may be good if users can create empty plot windows to which they can add data sources.But this seems to be possible only for **option C**.
+
