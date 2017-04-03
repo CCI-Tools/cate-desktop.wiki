@@ -79,4 +79,5 @@ Options:
 
 ## Other links
 
+* [Integrate Bokeh server into existing Tornado app](https://groups.google.com/a/continuum.io/forum/#!topic/bokeh/CxFVmBMxl74)
 * [With Bokeh, how to save to a png or jpg instead of a html file?](http://stackoverflow.com/questions/24060173/with-bokeh-how-to-save-to-a-png-or-jpg-instead-of-a-html-file)
