@@ -82,3 +82,59 @@ Options:
 * [Integrate Bokeh server into existing Tornado app](https://groups.google.com/a/continuum.io/forum/#!topic/bokeh/CxFVmBMxl74)
 * [With Bokeh, how to save to a png or jpg instead of a html file?](http://stackoverflow.com/questions/24060173/with-bokeh-how-to-save-to-a-png-or-jpg-instead-of-a-html-file)
 * [matplotlib user_interfaces example code: embedding_webagg.py](http://matplotlib.org/examples/user_interfaces/embedding_webagg.html)
+
+
+## Library Selection
+
+### matplotlib
+
+Pro:
+
+* de-facto charting library standard in Python
+* already included in Cate distribution
+
+Contra:
+
+* average plot quality
+* high effort to style plots so they look good
+* to allow interactive mode in Cate front-end, we must use an approach such as [FigureManagerWebAgg](http://matplotlib.org/examples/user_interfaces/embedding_webagg.html) matplotlib backend, which is an extra effort
+
+### seaborn
+
+Pro:
+
+* adding HQ charts to matplotlib
+* very clear API for diverse scientific chart types which all look publication ready
+* small package which adds no extra dependencies
+
+Contra:
+
+* to allow interactive mode in Cate front-end, we must use an approach such as [FigureManagerWebAgg](http://matplotlib.org/examples/user_interfaces/embedding_webagg.html) matplotlib backend, which is an extra effort
+
+### bokeh
+
+Pro:
+
+* uses same software design as Cate: Python back-end + JS front-end 
+* already included in Cate distribution (as transitive dependency - why?)
+* client side rendering: after all data is loaded into front-end (slow?) chart updates and rendering is fast and responsive
+* user-friendly interactive mode both in generated HTML pages and in IPython notebooks
+
+Contra:
+
+* can only generate HTML pages, no image export in batch mode, only from front-end UI. This makes bokeh not so well suitable for workflow intregration
+* client side rendering: all data to be plotted must be loaded into front-end which may be slow and require additional memory
+
+### plotly
+
+Pro:
+
+* High quality graphics
+* user-friendly interactive mode by plotly.js
+* same plots in front-end JavaScript and back-end Python
+* large number of HQ chart types to choose from
+
+Contra:
+
+* Note entirely free, must use API access keys
+* Not really open source: a single company develops the library 
