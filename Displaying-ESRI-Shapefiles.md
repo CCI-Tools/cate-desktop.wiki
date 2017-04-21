@@ -24,7 +24,11 @@ We've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJS
  
 ## JavaScript front-end:
 
-Plan: Invoke that REST method for a given resource name / variable pair if the resource's type is `GeoDataFrame`. Within a display, any polygons are then filled by the selected variable's value between a display min/max range using a given color bar (similar to raster data). Note: within a geo-data resource represented by the `GeoDataFrame`, the variable is represented by a `GeoSeries` (given by an *attribute* of a *feature*).   
+Plan: Invoke that REST method for a given resource-variable pair if the resource's type is `fiona.Collection` or `gpd.GeoDataFrame`. Within a display, any polygons are then filled by the selected variable's value between a display min/max range using a given color bar (similar to raster data). Note: within a geo-data resource represented 
+* by the `gpd.GeoDataFrame`, the variable is represented by a `gpd.GeoSeries` 
+* by the `fiona.Collection`, the variable is represented by a property within each collection record, which are [GeoJSON Feature](https://tools.ietf.org/html/rfc7946#section-3.2) objects.
+
+The resource variable-relationship reflects the OGC *feature* and *attribute* relationship.
 
 State: We stream GeoJSON into 3D globe and 2D map using custom data sources for the respective Cesium and OpenLayers APIs and display polygons at a constant simplification level using the default style settings (no styling by color mapping implemented yet). Loading of GeoJSON stream is done in a separate [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) process. 
 
