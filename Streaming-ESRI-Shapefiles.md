@@ -17,8 +17,8 @@ The following facts have a major impact on the streaming and display performance
 We've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJSON from Pandas `GeoDataFrame` resources at a given simplification level (`/res/geojson/<resource_name>/<simplification_level>`):
 
 * Simplification is performed on source CRS coordinates using an own implementation of the [Visvalingam’s algorithm](https://bost.ocks.org/mike/simplify/) powered by `numba` JIT compilation. But it still uses the pure Python `heapq` implementation of a min-heap, which makes it slow. 
-* Transformation from the CRS used by the `GeoDataFrame` object to EPSG4326 as required by GeoJSON is done by `proj4` package.
-* Streaming is done by a Tornado request handler implemented as an asynchronous coroutine (we still have issues here with concurrent invocations!). 
+* Transformation from the CRS used by the `GeoDataFrame` object to EPSG-4326 as required by GeoJSON is done by `proj4` package.
+* Streaming is done by a Tornado request handler implemented as an asynchronous "co-routine" (we still have issues here with concurrent invocations!). 
 
 ## JavaScript front-end:
 
@@ -36,20 +36,19 @@ The current (not really award-winning) solution for displaying large Shapefiles 
     $ ogr2ogr output.shp input.shp -simplify 0.0001
 
 
- 
+# References and Resources
 
-# Future Solution
-
-## To OpenLayers 
+## OpenLayers 2D Map 
 
 * http://openlayers.org/en/master/examples/geojson.html
 * http://openlayersbook.github.io/ch11-creating-web-map-apps/example-03.html
 
-## To Cesium
+## Cesium 3D Globe
 
 * https://github.com/AnalyticalGraphicsInc/czml-writer/issues/3
 
 ## Related JS Technology
+
 * [Oboe.js](http://oboejs.com/) + D3.js: http://bl.ocks.org/lightviz/8938240
 * [Using server-sent events] (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
 * [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and [WorkerGlobalScope](https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope)
