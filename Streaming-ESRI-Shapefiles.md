@@ -1,3 +1,45 @@
+# Problem Description
+
+We need to ingest ESRI Shapefiles into `cate-desktop` so that geometries can be displayed and user can interact with them both on the 3D globe and 2D map.
+
+While `cate-core` can easily read and process shape files through `geopandas`, the challenge is to efficiently stream also very large Shapefiles into the display components of `cate-desktop`. Note that e.g. the Glaciers CCI products contain ~80 MB of binary geometry coordinates.
+
+The following facts have a major impact on the streaming and display performance and need to be addressed either in the back-end or front-end:
+
+* geometry data must be converted from binary Shapefile format into memory representation used by some Python library (e.g. geopandas, shapely), from there to some textual representation which can be interpreted by JavaScript libraries (e.g. GeoJSON, GML, KML, CZML), and finally into memory representation used by some JavaScript library (e.g. Cesium, OpenLayers, D3).
+* geometry data must be transformed from its source CRS to some target CRS used in the display. For example, source coordinates may be in UTM, but GeoJSON only supports EPSG-4326, and the display may be set to Polar Stereographic.
+* geometry data should be loaded only for the visible portion of the Earth and only for an adequate level of detail, i.e. hide all details that are not perceivable at the display's current zoom level.
+
+# Current solution
+
+## Python back-end:
+
+We've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJSON from Pandas `GeoDataFrame` resources at a given simplification level (`/res/geojson/<resource_name>/<simplification_level>`):
+
+* Simplification is performed on source CRS coordinates using an own implementation of the [Visvalingam’s algorithm](https://bost.ocks.org/mike/simplify/) powered by `numba` JIT compilation. But it still uses the pure Python `heapq` implementation of a min-heap, which makes it slow. 
+* Transformation from the CRS used by the `GeoDataFrame` object to EPSG4326 as required by GeoJSON is done by `proj4` package.
+* Streaming is done by a Tornado request handler implemented as an asynchronous coroutine (we still have issues here with concurrent invocations!). 
+
+## JavaScript front-end:
+
+Plan: Invoke that REST method for a given resource name / variable pair if the resource's type is `GeoDataFrame`. Within a display, any polygons are then filled by the selected variable's value between a display min/max range using a given color bar (similar to raster data). Note: within a geo-data resource represented by the `GeoDataFrame`, the variable is represented by a `GeoSeries` (given by an *attribute* of a *feature*).   
+
+State: We stream GeoJSON into 3D globe and 2D map using custom data sources for the respective Cesium and OpenLayers APIs and display polygons at a constant simplification level using the default style settings (no styling by color mapping implemented yet). Loading of GeoJSON stream is done in a separate [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) process. There are still a lot TODOs:
+
+* Implement loading of GeoJSON data only for visible area and the required level of detail (this may be the hardest part!)
+* Implement polygon color mapping for selected variable
+* Implement point symbol display with variable value mapping (e.g. symbol color or size) for point data sources
+* Cancel a streaming process if no longer required (e.g. view closed, selected variable changed).
+
+The current (not really award-winning) solution for displaying large Shapefiles (or any large geo-data sources) is to shrink them beforehand using some external tool, e.g. the GDAL command-line tool `ogr2ogr`: 
+    
+    $ ogr2ogr output.shp input.shp -simplify 0.0001
+
+
+ 
+
+# Future Solution
+
 ## To OpenLayers 
 
 * http://openlayers.org/en/master/examples/geojson.html
