@@ -21,14 +21,14 @@ We've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJS
 * Streaming is done by a Tornado request handler implemented as an asynchronous "co-routine" (we still have issues here with concurrent invocations!). 
 
 **Important note:** we'll use [Fiona](http://toblerity.org/fiona/) instead of [GeoPandas](http://geopandas.org/) because reading Shapefiles by means of a `fiona.Collection` is way faster (several 10x) than using a `pd.GeoDataFrame`. This means, Cate users must read Shapefiles using the `read_geo_data_collection()` operation rather than `read_geo_data_frame()`.
- 
-## JavaScript front-end:
 
-Plan: Invoke that REST method for a given resource-variable pair if the resource's type is `fiona.Collection` or `gpd.GeoDataFrame`. Within a display, any polygons are then filled by the selected variable's value between a display min/max range using a given color bar (similar to raster data). Note: within a geo-data resource represented 
-* by the `gpd.GeoDataFrame`, the variable is represented by a `gpd.GeoSeries` 
+In the Python back-end geo-data resource is either represented 
+* by the `gpd.GeoDataFrame`, the variable is represented by a `gpd.GeoSeries` or 
 * by the `fiona.Collection`, the variable is represented by a property within each collection record, which are [GeoJSON Feature](https://tools.ietf.org/html/rfc7946#section-3.2) objects.
 
-The resource variable-relationship reflects the OGC *feature* and *attribute* relationship.
+## JavaScript front-end:
+
+Plan: Invoke that REST method for a given resource-variable pair if the resource's type is `fiona.Collection` or `gpd.GeoDataFrame`. Within a display, any polygons are then filled by the selected variable's value between a display min/max range using a given color bar (similar to raster data). 
 
 State: We stream GeoJSON into 3D globe and 2D map using custom data sources for the respective Cesium and OpenLayers APIs and display polygons at a constant simplification level using the default style settings (no styling by color mapping implemented yet). Loading of GeoJSON stream is done in a separate [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) process. 
 
