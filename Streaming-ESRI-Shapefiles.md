@@ -24,12 +24,20 @@ We've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJS
 
 Plan: Invoke that REST method for a given resource name / variable pair if the resource's type is `GeoDataFrame`. Within a display, any polygons are then filled by the selected variable's value between a display min/max range using a given color bar (similar to raster data). Note: within a geo-data resource represented by the `GeoDataFrame`, the variable is represented by a `GeoSeries` (given by an *attribute* of a *feature*).   
 
-State: We stream GeoJSON into 3D globe and 2D map using custom data sources for the respective Cesium and OpenLayers APIs and display polygons at a constant simplification level using the default style settings (no styling by color mapping implemented yet). Loading of GeoJSON stream is done in a separate [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) process. There are still a lot TODOs:
+State: We stream GeoJSON into 3D globe and 2D map using custom data sources for the respective Cesium and OpenLayers APIs and display polygons at a constant simplification level using the default style settings (no styling by color mapping implemented yet). Loading of GeoJSON stream is done in a separate [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) process. 
+
+**There are still a lot of work to be done**:
 
 * Implement loading of GeoJSON data only for visible area and the required level of detail (this may be the hardest part!)
-* Implement polygon color mapping for selected variable
-* Implement point symbol display with variable value mapping (e.g. symbol color or size) for point data sources
 * Cancel a streaming process if no longer required (e.g. view closed, selected variable changed).
+* Implement a mapping from the selected variable used for the current vector layer to some geometry style. Provide GUI for the mapping and the style settings (e.g. details section of LAYERS panel if vector layer is selected)
+   * For polygon data there must be a mapping from the values of the selected variable to polygon fill colors
+   * For point data there must be a mapping from the values of the selected variable to symbols of given shape, icon, size, color.
+* Implement the default style settings for geometry of a selected vector layer if no variables exist or no variable is selected. Provide GUI for the default style settings (e.g. details section of LAYERS panel if vector layer is selected and/or user preferences dialog)
+   * For polygon data set the default fill and stroke
+   * For point data set the default symbol.
+
+
 
 The current (not really award-winning) solution for displaying large Shapefiles (or any large geo-data sources) is to shrink them beforehand using some external tool, e.g. the GDAL command-line tool `ogr2ogr`: 
     
