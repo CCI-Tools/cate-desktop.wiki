@@ -2,7 +2,7 @@
 
 We need to ingest ESRI Shapefiles into `cate-desktop` so that geometries can be displayed and user can interact with them both on the 3D globe and 2D map.
 
-While `cate-core` can easily read and process shape files through `geopandas`, the challenge is to efficiently stream also very large Shapefiles into the display components of `cate-desktop`. Note that e.g. the Glaciers CCI products contain ~80 MB of binary geometry coordinates.
+While `cate-core` can easily read and process shape files through `geopandas` and/or `fiona`, the challenge is to efficiently stream also very large Shapefiles into the display components of `cate-desktop`. Note that e.g. the Glaciers CCI products contain ~80 MB of binary geometry coordinates.
 
 The following facts have a major impact on the streaming and display performance and need to be addressed either in the back-end or front-end:
 
@@ -14,12 +14,14 @@ The following facts have a major impact on the streaming and display performance
 
 ## Python back-end:
 
-We've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJSON from Pandas `GeoDataFrame` resources at a given simplification level (`/res/geojson/<resource_name>/<simplification_level>`):
+We've implemented a RESTful method in Cate's WebAPI which allows streaming GeoJSON from resources of type `fiona.Collection` at a given simplification level (`/res/geojson/<resource_name>/<zoom>`):
 
-* Simplification is performed on source CRS coordinates using an own implementation of the [Visvalingam’s algorithm](https://bost.ocks.org/mike/simplify/) powered by `numba` JIT compilation. But it still uses the pure Python `heapq` implementation of a min-heap, which makes it slow. 
-* Transformation from the CRS used by the `GeoDataFrame` object to EPSG-4326 as required by GeoJSON is done by `proj4` package.
+* Simplification is performed on source CRS coordinates using an own implementation of the [Visvalingam’s algorithm](https://bost.ocks.org/mike/simplify/) powered by `numba` JIT compilation. But it still uses the pure Python `heapq` implementation of a min-heap, which makes it slow. We remove *P* percent of the polygon points where *P* = `100 * (2**-zoom)`
+* Transformation from the CRS used by the `fiona.Collection` object to EPSG-4326 as required by GeoJSON is done by `proj4` package.
 * Streaming is done by a Tornado request handler implemented as an asynchronous "co-routine" (we still have issues here with concurrent invocations!). 
 
+**Important note:** we'll use [Fiona](http://toblerity.org/fiona/) instead of [GeoPandas](http://geopandas.org/) because reading Shapefiles by means of a `fiona.Collection` is way faster (several 10x) than using a `pd.GeoDataFrame`. This means, Cate users must read Shapefiles using the `read_geo_data_collection()` operation rather than `read_geo_data_frame()`.
+ 
 ## JavaScript front-end:
 
 Plan: Invoke that REST method for a given resource name / variable pair if the resource's type is `GeoDataFrame`. Within a display, any polygons are then filled by the selected variable's value between a display min/max range using a given color bar (similar to raster data). Note: within a geo-data resource represented by the `GeoDataFrame`, the variable is represented by a `GeoSeries` (given by an *attribute* of a *feature*).   
@@ -58,14 +60,14 @@ There is still **a lot of work to be done** to let users efficiently work with v
 
 ## Related JS Technology
 
-* [Oboe.js](http://oboejs.com/) + D3.js: http://bl.ocks.org/lightviz/8938240
-* [Using server-sent events] (https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
+* [Oboe.js](http://oboejs.com/) + [D3.js](https://d3js.org/): http://bl.ocks.org/lightviz/8938240
+* [Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
 * [Web Workers API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) and [WorkerGlobalScope](https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope)
 * Web Workers from Code URLs: https://gist.github.com/SunboX/5849664
 
 ## Related Python Technology
 
-* Fiona: http://toblerity.org/fiona/manual.html
+* [Fiona](http://toblerity.org/fiona/manual.html)
 * http://stackoverflow.com/questions/20018684/tornado-streaming-http-response-as-asynchttpclient-receives-chunks
 
 ## Vector Tiles
