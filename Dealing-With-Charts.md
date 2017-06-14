@@ -1,3 +1,8 @@
+**The content of this page may be outdated.**
+We have implemented **Option A**. We may implement Option C later, for interactive data exploration solely through the GUI.
+
+----
+
 Here are some thoughts on how to integrate 2D/3D charts (time-series, scatter, density, correlation) in the Cate Desktop front-end.
 
 ## General Implementation Concepts
