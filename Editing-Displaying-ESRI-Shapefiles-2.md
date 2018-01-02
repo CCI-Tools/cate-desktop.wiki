@@ -8,5 +8,6 @@ If we zoom in, it would be nice if we could reload actual polygons and display t
 
 ## Other issues
 
-* How to best implement a filter, e.g. `filter_geo_data_collection`, that will return a new Fiona collection.
-* How to style the geometries for the display? Each collection must have its own layer and style.
+* How to best implement a filter, e.g. `filter_geo_data_collection`, that will return a new Fiona collection. Fiona does not seem to support creating new in-memory collections.
+* Each collection must have its own layer and style. How to style the geometries for the display? 
+* Features of a collection must be selectable, so that we can use their geometry as input to other operations --> Features may be harmonized with our current implementation of *Placemarks* and the current *Countries* layer.
