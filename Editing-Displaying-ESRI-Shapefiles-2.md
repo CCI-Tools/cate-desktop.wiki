@@ -4,9 +4,9 @@ We currently use the `read_geo_data_collection` op which returns a Fiona collect
 
 * How can we decide when to convert to points and when is it ok to stay with original geometries?
 
-## If we zoom in, it would be nice if we could reload actual polygons and display them. Another option is to click a point to expand it into its associated polygon.
+If we zoom in, it would be nice if we could reload actual polygons and display them. Another option is to click a point to expand it into its associated polygon.
 
-Other issues
+## Other issues
 
 * How to best implement a filter, e.g. `filter_geo_data_collection`, that will return a new Fiona collection.
 * How to style the geometries for the display? Each collection must have its own layer and style.
