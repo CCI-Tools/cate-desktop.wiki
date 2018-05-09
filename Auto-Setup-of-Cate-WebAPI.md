@@ -24,9 +24,9 @@ Here, `$NEW_VERSION` is the expected Cate WebAPI version, `$OLD_VERSION` is the 
   * **set-up action**: install Cate in Cate dir, old version is none, new version is `$NEW_VERSION`
 * if set-up action is none:
   * **done** - do nothing
-* if setup-action is update:
+* if setup-action is update Cate:
   * install `cate-$NEW_VERSION` package into Cate env given by Cate dir 
-* if setup-action is install:
+* if setup-action is install Cate:
   1. download miniconda
   2. install miniconda into Cate dir
   3. install `cate-$NEW_VERSION` package into Cate env given by Cate dir
